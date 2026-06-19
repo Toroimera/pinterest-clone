@@ -121,6 +121,7 @@ export default function Home() {
         </label>
 
       </div>
+      
 
       {/* THE IMAGES GRID CONTAINER */}
       <div className="p-8 mx-auto max-w-6xl">
