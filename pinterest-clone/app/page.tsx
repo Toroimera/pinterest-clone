@@ -15,7 +15,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [uploading, setUploading] = useState(false);
 
-  // 📥 1. FETCH LIVE PINS FROM SUPABASE ON PAGE LOAD
+  // FETCH LIVE PINS FROM SUPABASE ON PAGE LOAD
   useEffect(() => {
     async function fetchPins() {
       const { data, error } = await supabase
@@ -32,7 +32,7 @@ export default function Home() {
     fetchPins();
   }, []);
 
-  // 📤 2. CLOUD STORAGE & DATABASE UPLOAD HANDLER
+  // CLOUD STORAGE & DATABASE UPLOAD HANDLER
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -41,11 +41,11 @@ export default function Home() {
       setUploading(true);
 
       // Clean up the file name to use as a dynamic title
-      const fileTitle = file.name.split('.')[0];
+      const fileTitle = file.name.substring(0, file.name.lastIndexOf('.'));
       
       // Generate a completely unique file name to avoid cloud overwrites
       const fileExtension = file.name.split('.').pop();
-      const uniqueFileName = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${fileExtension}`;
+      const uniqueFileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExtension}`;
 
       // A. Upload raw file to your Supabase "pin-images" Bucket
       const { data: storageData, error: storageError } = await supabase.storage
